@@ -337,13 +337,14 @@
     }).join('')+'</div>';
   }
   // 保管單位聯絡人（資料來自試算表「聯絡人」分頁）；有電話時顯示可直接撥打的按鈕
+  function maskPhone_(p){const s=String(p||"");const n=(s.match(/\d/g)||[]).length;const head=n>=9?4:(n>=6?2:0),tail=n>=6?3:1;let i=0;return s.replace(/\d/g,d=>{i++;return (i<=head||i>n-tail)?d:"*"})}
   function contactRow_(r){
     const list=(Array.isArray(r.contacts)&&r.contacts.length)?r.contacts:[{name:r.contactName,phone:r.contactPhone}];
     const items=list.map(c=>{
       const name=String((c&&c.name)||'').trim(),phone=String((c&&c.phone)||'').trim();
       if(!name&&!phone)return '';
       const dial=phone.replace(/[^0-9+#*,;]/g,'');
-      const call=phone?(dial?`<a class="tel-link" href="tel:${esc(dial)}">📞 ${esc(phone)}</a>`:`<span>${esc(phone)}</span>`):'';
+      const call=phone?(dial?`<a class="tel-link" href="tel:${esc(dial)}">📞 ${esc(maskPhone_(phone))}</a>`:`<span>${esc(maskPhone_(phone))}</span>`):'';
       return `<div class="contact-item">${esc(name)}${name&&call?' ':''}${call}</div>`;
     }).filter(Boolean);
     if(!items.length)return '';
