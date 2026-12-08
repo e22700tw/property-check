@@ -32,7 +32,7 @@
   </style>
 <style>
 .manual .mic-btn{width:52px;flex:none}.manual-results{display:grid;gap:8px;margin-top:10px}.manual-results[hidden]{display:none}.manual-count,.manual-empty{font-size:13px;color:var(--muted)}.manual-hit{display:grid;gap:3px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;font-size:13px;color:var(--ink);cursor:pointer}.manual-hit b{font-size:15px}.manual-hit span{color:var(--muted)}.manual-hit:active{background:var(--soft)}
-.tel-link{display:inline-block;margin-left:4px;padding:3px 10px;border-radius:99px;background:var(--teal);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}.contact-item{margin:0 0 8px;line-height:1.9}.contact-item:last-child{margin-bottom:0}.phrase-bar{margin:0 0 8px}.phrase-chips{display:flex;flex-wrap:wrap;gap:6px}.phrase-chip{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--teal);font-size:13px;font-weight:700;cursor:pointer;line-height:1.3}.phrase-chip:active{background:var(--teal);color:#fff}.phrase-chip.editing{border-style:dashed}.phrase-chip .x{color:var(--bad)}.phrase-hint{font-size:12px;color:var(--muted)}.phrase-tools{display:flex;gap:14px;margin-top:6px}.phrase-tool{background:none;border:0;padding:2px 0;color:var(--teal);font-size:12.5px;font-weight:700;cursor:pointer}
+.tel-link{display:inline-block;margin-left:4px;padding:3px 10px;border-radius:99px;background:var(--teal);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}.contact-item{margin:0 0 8px;line-height:1.9}.contact-item:last-child{margin-bottom:0}.scan-flash{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;background:#10202e;color:#fff;text-align:center}.scan-flash[hidden]{display:none}.flash-main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px}.flash-main img{flex:0 1 170px;min-height:0;max-width:90%;object-fit:contain}.flash-text{font-weight:800;font-size:23px;line-height:1.3;word-break:break-all}.scan-flash.ok{background:#e3f6e9;color:#07744f}.scan-flash.bad{background:#fde8e8;color:#a82a2a}.flash-inst{flex:0 0 auto;background:#fff0d8;color:#8f5200;padding:8px;font-size:14px;font-weight:800}.flash-inst b{display:block;font-size:23px;color:#12324f}.scan-flash.has-inst .flash-text{font-size:18px}.reader-wrap.gun .reader-placeholder{display:none!important}.reader-wrap.gun .scan-help,.reader-wrap.gun #camDiagBtn{display:none}.scan-banner{position:absolute;top:6px;left:44px;right:8px;z-index:4;padding:9px 12px;border-radius:12px;background:#07875f;color:#fff;font-weight:800;font-size:16px;line-height:1.4;text-align:center;word-break:break-all;pointer-events:none}.scan-banner.bad{background:#c73535}.scan-banner[hidden]{display:none}.phrase-bar{margin:0 0 8px}.phrase-chips{display:flex;flex-wrap:wrap;gap:6px}.phrase-chip{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--teal);font-size:13px;font-weight:700;cursor:pointer;line-height:1.3}.phrase-chip:active{background:var(--teal);color:#fff}.phrase-chip.editing{border-style:dashed}.phrase-chip .x{color:var(--bad)}.phrase-hint{font-size:12px;color:var(--muted)}.phrase-tools{display:flex;gap:14px;margin-top:6px}.phrase-tool{background:none;border:0;padding:2px 0;color:var(--teal);font-size:12.5px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -97,7 +97,7 @@
   <div class="scanner-shell">
     <div class="scanner-head"><button id="closeScannerTop" class="scanner-back" type="button">← 返回</button><span id="scannerHeadLabel">掃描財產標籤</span></div>
     <div id="nextTargetHint" class="next-target-hint"></div>
-    <div class="reader-wrap"><div id="reader" class="reader"></div><div id="readerPlaceholder" class="reader-placeholder"><strong>📷</strong><span>點下方按鈕開啟相機<br>拍攝 QR Code／條碼</span></div><button type="button" id="camDiagBtn" onclick="toggleCamDiag_()" aria-label="顯示或隱藏相機資訊" style="position:absolute;top:6px;left:6px;z-index:4;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:16px;line-height:30px;padding:0;cursor:pointer">ⓘ</button><div id="camDiag" style="display:none;position:absolute;top:42px;left:6px;right:6px;z-index:3;pointer-events:none;white-space:pre-wrap;word-break:break-all;font:11px/1.4 ui-monospace,Menlo,monospace;color:#9ff;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:8px;text-align:left"><div id="camDiagInfo"></div></div><div class="scan-help">請將 QR Code 或條碼完整拍入畫面</div></div>
+    <div class="reader-wrap"><div id="reader" class="reader"></div><div id="scanFlash" class="scan-flash" role="status" hidden></div><div id="scanBanner" class="scan-banner" role="status" hidden></div><div id="readerPlaceholder" class="reader-placeholder"><strong>📷</strong><span>點下方按鈕開啟相機<br>拍攝 QR Code／條碼</span></div><button type="button" id="camDiagBtn" onclick="toggleCamDiag_()" aria-label="顯示或隱藏相機資訊" style="position:absolute;top:6px;left:6px;z-index:4;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:16px;line-height:30px;padding:0;cursor:pointer">ⓘ</button><div id="camDiag" style="display:none;position:absolute;top:42px;left:6px;right:6px;z-index:3;pointer-events:none;white-space:pre-wrap;word-break:break-all;font:11px/1.4 ui-monospace,Menlo,monospace;color:#9ff;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:8px;text-align:left"><div id="camDiagInfo"></div></div><div class="scan-help">請將 QR Code 或條碼完整拍入畫面</div></div>
     <div class="scanner-actions">
       <div id="scanStartPanel">
         <label class="batch-toggle"><input type="checkbox" id="batchModeToggle"> 批次掃描模式（掃到就自動存檔並繼續下一筆）</label>
@@ -127,6 +127,7 @@
 <div id="instrumentDialog" class="dialog-wrap" role="alertdialog" aria-modal="true">
   <div class="dialog"><div class="dialog-icon">▤</div><div class="eyebrow">儀器類財產</div><h2>需要加驗校正標籤</h2><p>此筆為儀器類財產，請加驗校正標籤。</p><div class="hint">2 秒後自動回到相機繼續掃描</div></div>
 </div>
+<div hidden><img id="imgMascotOk" alt="" src="mascot-ok.png"><img id="imgMascotNotfound" alt="" src="mascot-notfound.png"></div>
 <div id="toast" class="toast"></div>
 <div id="loading" class="loading"><div><div class="spinner"></div><div id="loadingText">載入中…</div></div></div>
 
@@ -218,7 +219,7 @@
     });
     initManualMic_();
     $('gunModeToggle').checked=gunMode_;
-    $('gunModeToggle').addEventListener('change',e=>{gunMode_=e.target.checked;try{localStorage.setItem(GUN_KEY,gunMode_?'1':'0')}catch(err){}if(gunMode_)focusManual_()});
+    $('gunModeToggle').addEventListener('change',e=>{gunMode_=e.target.checked;try{localStorage.setItem(GUN_KEY,gunMode_?'1':'0')}catch(err){}state.liveCameraUnavailable=false;syncGunView_();if($('scanStartPanel').style.display!=='none'){$('readerPlaceholder').style.display=gunMode_?'none':'flex';if(!gunMode_)setCameraStatus('正在開啟即時相機…');startScanner()}if(gunMode_)focusManual_()});
     $('manualAssetNo').addEventListener('keydown',e=>{
       if(e.key!=='Enter'||!gunMode_)return;
       e.preventDefault();
@@ -400,7 +401,7 @@
     }).catch(()=>toast('照片處理失敗，請重新選擇'));
   }
   function showInstrumentReminderSimple_(){$('instrumentDialog').classList.add('open');setTimeout(()=>{$('instrumentDialog').classList.remove('open')},2000)}
-  async function startScanner(){if(state.scanning)return;if(state.liveCameraUnavailable){setCameraStatus('此瀏覽器無法使用即時相機，請使用「開啟相機拍攝並辨識」。',true);return}try{if(!window.ZXing)throw new Error('掃描元件載入失敗，請檢查網路後重新整理。');if(!window.isSecureContext)throw new Error('相機只能在 HTTPS 安全網址使用。');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('目前瀏覽器不支援即時相機。');setCameraStatus('正在要求相機權限…');$('reader').innerHTML='<video id="zxingVideo" playsinline muted style="width:100%;height:100%;object-fit:cover;display:block"></video>';const videoEl=document.getElementById('zxingVideo');state.zxingReader=new ZXing.BrowserMultiFormatReader(zxingHints_(false));state.scanning=true;$('readerPlaceholder').style.display='none';setCameraStatus('即時相機已開啟，請將 QR Code／條碼置於畫面中。');const constraints={video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false};await state.zxingReader.decodeFromConstraints(constraints,videoEl,(result,err)=>{if(result&&result.getText){const text=result.getText();if(looksLikeAssetCode_(text))handleCode(text)}})}catch(e){state.scanning=false;state.liveCameraUnavailable=true;$('readerPlaceholder').style.display='flex';const reason=cameraErrorMessage(e);setCameraStatus(reason+' 請使用「開啟相機拍攝並辨識」。',true);toast(reason);await stopScanner()}}
+  async function startScanner(){if(gunMode_){await stopScanner();$('readerPlaceholder').style.display='none';$('liveScan').hidden=true;setCameraStatus('藍牙掃描槍模式：相機已關閉');return}if(state.scanning)return;if(state.liveCameraUnavailable){setCameraStatus('此瀏覽器無法使用即時相機，請使用「開啟相機拍攝並辨識」。',true);return}try{if(!window.ZXing)throw new Error('掃描元件載入失敗，請檢查網路後重新整理。');if(!window.isSecureContext)throw new Error('相機只能在 HTTPS 安全網址使用。');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('目前瀏覽器不支援即時相機。');setCameraStatus('正在要求相機權限…');$('reader').innerHTML='<video id="zxingVideo" playsinline muted style="width:100%;height:100%;object-fit:cover;display:block"></video>';const videoEl=document.getElementById('zxingVideo');state.zxingReader=new ZXing.BrowserMultiFormatReader(zxingHints_(false));state.scanning=true;$('readerPlaceholder').style.display='none';setCameraStatus('即時相機已開啟，請將 QR Code／條碼置於畫面中。');const constraints={video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false};const reader=state.zxingReader;await reader.decodeFromConstraints(constraints,videoEl,(result,err)=>{if(result&&result.getText){const text=result.getText();if(looksLikeAssetCode_(text))handleCode(text)}});if(state.zxingReader!==reader){try{reader.reset()}catch(e){}}}catch(e){if(gunMode_)return;state.scanning=false;state.liveCameraUnavailable=true;$('readerPlaceholder').style.display='flex';const reason=cameraErrorMessage(e);setCameraStatus(reason+' 請使用「開啟相機拍攝並辨識」。',true);toast(reason);await stopScanner()}}
   /* 相機診斷（唯讀，只顯示資訊，不改變任何相機設定；確認完可整段移除） */
   async function toggleCamDiag_(){const wrap=$('camDiag');if(!wrap)return;if(wrap.style.display==='block'){wrap.style.display='none';return}wrap.style.display='block';await showCamDiag_(document.getElementById('zxingVideo'))}
   async function showCamDiag_(videoEl){const box=$('camDiagInfo');if(!box)return;try{const stream=videoEl&&videoEl.srcObject;const track=stream&&stream.getVideoTracks&&stream.getVideoTracks()[0];if(!track){box.textContent='相機尚未開啟，開啟後再點一次 ⓘ。';return}const s=track.getSettings?track.getSettings():{};const c=track.getCapabilities?track.getCapabilities():null;const yn=v=>v?'有':'無';const rows=[];rows.push('鏡頭：'+(track.label||'（無名稱）'));rows.push('解析度：'+(s.width||videoEl.videoWidth||'?')+'×'+(s.height||videoEl.videoHeight||'?')+(s.frameRate?' @'+Math.round(s.frameRate)+'fps':''));rows.push('facingMode：'+(s.facingMode||'未回報'));if(c){const z=c.zoom;rows.push('zoom：'+(z?'支援 '+z.min+'~'+z.max+(s.zoom!=null?'（目前 '+s.zoom+'）':''):'不支援'));const fm=c.focusMode;rows.push('對焦模式：'+(fm&&fm.length?fm.join('/')+(s.focusMode?'（目前 '+s.focusMode+'）':''):'不支援或未回報'));rows.push('手電筒：'+yn(c.torch))}else{rows.push('getCapabilities：此瀏覽器不支援（無法查 zoom／對焦）')}try{if(navigator.mediaDevices.enumerateDevices){const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput');rows.push('可用視訊鏡頭：'+d.length+' 顆'+(d.length?'（'+d.map(x=>x.label||'?').join('、')+'）':''))}}catch(e){}box.textContent=rows.join('\n')}catch(e){box.textContent='診斷失敗：'+(e&&e.message||e)}}
@@ -423,7 +424,7 @@
       if(state.batchBusy)return;
       state.batchBusy=true;
       if(!rec){
-        toast('查無資料：'+String(raw||''));
+        if(gunMode_)flashNotFound_(raw);else scanBanner_('查無資料：'+String(raw||''),true);
         setTimeout(()=>{state.batchBusy=false},1200);
         return;
       }
@@ -434,18 +435,21 @@
     await stopScanner();
     $('scanStartPanel').style.display='none';
     $('scanResult').classList.add('show');
+    if(gunMode_){$('readerPlaceholder').style.display='none';if(rec)flashOk_(rec,false);else flashNotFound_(raw)}
     if(rec){state.current=rec;showMatchedResult_(rec)}
     else{state.current={assetNo:String(raw||''),assetName:'',status:'異常',instrument:false,comment:''};showNotFoundResult_(raw)}
   }
   async function quickSave_(rec){
     const payload={date:state.session.date,inspector:state.session.inspector,assetNo:rec.assetNo,assetName:rec.assetName,status:'正常',comment:'',instrument:rec.instrument,custodyUnit:rec.custodyUnit||'',location:rec.location||'',photoUrl:rec.photoUrl||''};
+    const gun=gunMode_;
+    if(gun)flashOk_(rec,!!rec.instrument);
     try{
       await apiPost('save',payload);
       rec.status='正常';
       renderAll();
-      toast('✓ 已記錄：'+rec.assetName);
-    }catch(e){toast(e.message)}
-    if(rec.instrument)showInstrumentReminderSimple_();
+      if(!gun)scanBanner_('✓ 已記錄：'+rec.assetName,false);
+    }catch(e){const msg='⚠ 儲存失敗：'+rec.assetName;if(gun)setFlash_('bad','<div class="flash-main"><div class="flash-text">'+esc(msg)+'</div></div>');else scanBanner_(msg,true);toast(e.message)}
+    if(rec.instrument&&!gun)showInstrumentReminderSimple_();
   }
   async function confirmAndNext(forceStatus){
     if(!state.current)return;
@@ -465,6 +469,7 @@
   }
   function showInstrumentReminder_(){
     $('instrumentDialog').classList.add('open');
+    $('instrumentDialog').querySelector('.hint').textContent=gunMode_?'2 秒後繼續掃描':'2 秒後自動回到相機繼續掃描';
     setTimeout(()=>{
       $('instrumentDialog').classList.remove('open');
       resetScannerPanels();
@@ -472,11 +477,19 @@
       else startScanner();
     },2000);
   }
-  function resetScannerPanels(){$('scanStartPanel').style.display='block';$('scanResult').classList.remove('show','notfound');$('manualAssetNo').value='';$('manualResults').hidden=true;$('readerPlaceholder').style.display='flex';state.current=null;focusManual_()}
+  function resetScannerPanels(){$('scanStartPanel').style.display='block';$('scanResult').classList.remove('show','notfound');$('manualAssetNo').value='';$('manualResults').hidden=true;$('readerPlaceholder').style.display='flex';state.current=null;syncGunView_();focusManual_()}
   async function restartScanner(){resetScannerPanels();await startScanner()}
   // 藍牙掃描槍模式：掃描槍在 iPhone 上等同藍牙鍵盤，把編號打進輸入欄並送出 Enter
   const GUN_KEY='propertyCheckGunMode';
   let gunMode_=(function(){try{return localStorage.getItem(GUN_KEY)==='1'}catch(e){return false}})();
+  // 掃描槍模式的大字結果畫面（顯示在掃描框位置）
+  let instTimer_=null,bannerTimer_=null;
+  function setFlash_(cls,html){const el=$('scanFlash');clearTimeout(instTimer_);el.className='scan-flash'+(cls?' '+cls:'');el.innerHTML=html;el.hidden=false}
+  function syncGunView_(){const el=$('scanFlash');$('scanBanner').hidden=true;el.parentElement.classList.toggle('gun',gunMode_);if(!gunMode_){clearTimeout(instTimer_);el.hidden=true;return}setFlash_('','<div class="flash-main"><div class="flash-text">🔫 掃描槍待命中</div></div>')}
+  function flashOk_(rec,withInstrument){setFlash_('ok'+(withInstrument?' has-inst':''),'<div class="flash-main"><img alt="" src="'+$('imgMascotOk').src+'"><div class="flash-text">✓ 比對成功：<br>'+esc(rec.assetName)+'</div></div>'+(withInstrument?'<div class="flash-inst">▤ 儀器類財產<b>需要加驗校正標籤</b></div>':''));if(withInstrument)instTimer_=setTimeout(()=>{const x=$('scanFlash').querySelector('.flash-inst');if(x)x.remove();$('scanFlash').classList.remove('has-inst')},2000)}
+  function flashNotFound_(raw){setFlash_('bad','<div class="flash-main"><img alt="查無財產" src="'+$('imgMascotNotfound').src+'" onerror="this.nextElementSibling.hidden=false;this.remove()"><div class="flash-text" hidden>⚠ 查無財產</div><div class="flash-text">掃描內容：'+esc(String(raw||''))+'</div></div>')}
+  // 相機批次掃描：訊息顯示在掃描框上方
+  function scanBanner_(msg,bad){if(!$('scanOverlay').classList.contains('open'))return toast(msg);const el=$('scanBanner');el.textContent=msg;el.classList.toggle('bad',!!bad);el.hidden=false;clearTimeout(bannerTimer_);bannerTimer_=setTimeout(()=>{el.hidden=true},2600)}
   function focusManual_(){
     if(!gunMode_)return;
     setTimeout(()=>{
@@ -524,6 +537,7 @@
     const box=$('manualResults');
     const code=normalizeAssetNo(extractCode(digitsFromSpeech_($('manualAssetNo').value)));
     if(!code){box.hidden=true;return toast('請輸入編號')}
+    if(gunMode_)syncGunView_();
     const exact=state.records.find(r=>normalizeAssetNo(r.assetNo)===code);
     if(exact){
       box.hidden=true;
@@ -531,11 +545,12 @@
       if(gunMode_){$('manualAssetNo').value='';focusManual_()}
       return done;
     }
-    if(code.length<3){box.hidden=true;return toast('請至少輸入 3 碼')}
+    if(code.length<3){box.hidden=true;if(gunMode_)flashNotFound_(code);return toast('請至少輸入 3 碼')}
     const pool=widen?state.records:unitFilteredRecords_();
     const hits=pool.filter(r=>normalizeAssetNo(r.assetNo).endsWith(code));
     if(hits.length===1&&!state.batchMode){box.hidden=true;return handleCode(hits[0].assetNo)}
     if(!hits.length){
+      if(gunMode_)flashNotFound_(code);
       const canWiden=!widen&&state.records.length>pool.length;
       box.innerHTML='<div class="manual-empty">查無符合「'+esc(code)+'」的財產'+(widen?'（已搜尋整份清單）':'')+'</div>'+(canWiden?'<button type="button" class="secondary" data-widen="1">擴大搜尋整份清單</button>':'');
       box.hidden=false;return;
